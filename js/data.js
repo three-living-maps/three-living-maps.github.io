@@ -1040,7 +1040,7 @@ window.VERSIONS = [
         "原有地图、关系网络与 D07–D17 条目的内容不变。",
       ],
       reason: "摆脱只读发布链接的限制，让站点可以被任何设备访问，并通过 Git 仓库协作维护。",
-      openIssues: "GitHub Issue 反馈需要 GitHub 账号；仓库目前使用临时名称 111，后续可改名并同步 feedback.js 中的仓库配置。",
+      openIssues: "GitHub Issue 反馈需要 GitHub 账号；该版本当时部署在临时仓库 111，已在 v0.7 迁入组织 three-living-maps。",
       nextPlan: "邀请组员成为仓库协作者；完成一次真实 Issue 提交与回复；继续核对 D07–D17 条目的教材来源。",
       division: "待填写",
       check: "待测试",
