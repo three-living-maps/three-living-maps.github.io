@@ -279,6 +279,13 @@
 .edit-msg.ok { color: var(--ok); }
 .edit-msg.err { color: var(--err); }
 
+/* 条目索引卡片：即使入场动画 / IntersectionObserver 未触发，也保持可见 */
+.card-grid .entry-card,
+.card-grid .entry-card.tm-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 @media (max-width: 900px) {
   .dn-tip { margin-left: 0; flex-basis: 100%; }
 }
