@@ -1,72 +1,95 @@
-# 三张活地图 · 数学与算法基础
-
-GitHub Pages 独立站点，已脱离 WorkBuddy，不依赖云 SDK。
+# 三张活地图 · 数学与算法基础（深空科技风公开版）
 
 - **网站**：<https://three-living-maps.github.io/>
 - **仓库**：<https://github.com/three-living-maps/three-living-maps.github.io>
-- **反馈**：<https://github.com/three-living-maps/three-living-maps.github.io/issues>
+- **反馈 / 编辑建议**：<https://github.com/three-living-maps/three-living-maps.github.io/issues>
+- **版本**：v0.8（2026-11-14）
+
+本版以新的深空科技风页面为底子，保留其路由、详情面板、首页与视觉层；领域地图换成可交互关系网络，并把全站内容统一到「数学与算法基础」的 27 个条目。
 
 ## 目录结构
 
 ```text
 .
-├── index.html          # 首页
-├── css/style.css
+├── index.html                 # 深空科技风外壳（内联 CSS）
+├── css/
+│   └── domain-network.css     # 关系网络、详情扩展、参与编辑页
 ├── js/
-│   ├── data.js         # 内容主文件：条目、关系、版本记录
-│   ├── app.js          # 地图与关系网络
-│   └── feedback.js     # GitHub Issues 反馈（无后端）
-├── .nojekyll           # 让 GitHub Pages 直接提供静态文件
+│   ├── data.js                # window.MAPS_DATA：内容主文件
+│   ├── app.js                 # 路由、页面、详情、反馈、参与编辑
+│   ├── domain-network.js      # 领域关系网络（21 节点 / 52 关联）
+│   ├── enhance.js             # 底子的视觉增强层
+│   └── cloud-demo.js          # 反馈的本地演示存储（非共享）
+├── CONTRIBUTING.md            # 编辑规范与数据格式
+├── .github/ISSUE_TEMPLATE/    # 编辑建议模板
+├── .nojekyll
 └── README.md
 ```
 
-这是 **组织站点仓库**（`<组织名>.github.io`）：仓库根目录就是网站根目录。推送到 `main` 后，GitHub Pages 自动发布。
+## 领域地图
 
-## 日常修改
+- 17 个领域条目 + 4 个生态节点 = 21 个网络节点，52 条关联。
+- 7 个基本问题、6 个核心概念、4 个方法与工具；生态工具/资源用虚线接入。
+- 点击节点或卡片打开详情；详情含「三条成长路线」「应用举例」「相关条目」「来源」「当前理解」等。
+- 关系网络由 `js/data.js` 的 `detail.related` 自动生成，不需要手写坐标。
 
-1. 编辑 `js/data.js`：新增条目、补充 `relations`、更新 `VERSIONS`。
-2. 修改 `index.html` 时同步首页版本号与日期。
-3. 提交并推送到 `main`：
+## 公开编辑
 
-```bash
+本站是 GitHub Pages 静态站点，仓库公开。编辑方式有三种：
+
+1. **直接在 GitHub 编辑**（需要 GitHub 账号）
+   - `js/data.js`：内容主文件
+   - `index.html`：外壳 / 首页文案
+   - 组织成员可直接推送；其他人会自动 fork 并提交 PR。
+2. **参与编辑页**（站内 `#/edit`）
+   - 任何人都可以在浏览器里修改完整 JSON、本地预览、复制或下载 `data.js`；
+   - 本地修改不会自动上线，需要提交 GitHub PR / Issue。
+3. **编辑建议 Issue**
+   - 通过 `.github/ISSUE_TEMPLATE/edit-suggestion.md` 模板提交；
+   - 或在 `#/edit` 页点「提交修改建议 Issue」。
+
+> 纯静态站点没有后端，无法让匿名访客直接改写线上文件；上面的方式是静态站点的“所有人可编辑”实现。若需要匿名即时写入，需要另接数据库 / 服务端。
+
+## 日常更新
+
+```powershell
+# 本地工作副本
+cd org-site
+# 编辑 js/data.js 或 index.html
 git add .
-git commit -m "Update domain map"
+git commit -m "Update data"
 git push origin main
 ```
 
-通常 1 分钟内生效，地址不变。
+`<组织名>.github.io` 仓库从 `main` 根目录发布，推送后 1 分钟内生效，地址不变。
 
-## 本地预览
+本地预览：
 
-```bash
+```powershell
 python -m http.server 4173 --bind 127.0.0.1 --directory .
 ```
 
-打开 <http://127.0.0.1:4173/#domain>。
+打开 <http://127.0.0.1:4173/#/domain>。
 
-## 反馈机制
+## 反馈
 
-- 反馈页把内容整理成一条预填的 GitHub Issue，访问者登录 GitHub 后提交。
-- 「已有反馈」通过 GitHub 公开 API 读取标题以 `[反馈]` 开头的 Issue。
-- 没有 GitHub 账号时，可「复制反馈内容」把文本发给小组。
-- 反馈是公开的；请勿填写隐私信息。
-- 如果以后更换仓库，修改 `js/feedback.js` 顶部的 `FEEDBACK_REPO`。
+- 反馈页提供跨设备 GitHub Issue 入口；
+- 页面下方表单使用 `cloud-demo.js`，只写入本机 localStorage，仅用于演示，不是共享数据库；
+- 真实反馈请用 GitHub Issue 或在「参与编辑」页提交修改建议。
 
-## 多人维护
+## 版本与回滚
 
-1. 组织 **Settings → People → Invite** 邀请组员加入组织（或只邀请到本仓库）。
-2. 组员用**自己的 GitHub 账号**克隆仓库、修改 `js/data.js`，推送或提交 PR。
-3. 不要共用同一个登录账号；组织/仓库协作者才是 GitHub 的多人维护方式。
-4. 可以给组织增加多个 Owner，避免只依赖一个人。
+- 当前 `main` 为 v0.8（深空科技风 + 关系网络 + 参与编辑）。
+- v0.7 的浅色版本保存在 git 标签 `v0.7`，需要回滚时：
 
-## 如果 Pages 没有自动发布
+```bash
+git checkout v0.7 -- .
+git commit -m "Rollback to v0.7"
+git push origin main
+```
 
-1. 打开仓库 **Settings → Pages**。
-2. **Build and deployment → Source** 设为 **Deploy from a branch**。
-3. 分支选 `main`，目录选 `/(root)`，保存。
-4. 再推送一次或等待 1 分钟。
+## 验证
 
-## 迁移说明
-
-- v0.7 从个人测试仓库迁入组织 `three-living-maps`，内容与 v0.6 一致。
-- 旧地址 `https://daming27.github.io/111/` 仅作历史；后续以本仓库和上面的地址为准。
+- 本地与线上检查：首页、关系网络 21/52、17 张领域卡片、生态/认知各 5 条、更新记录、反馈、参与编辑页；
+- 0 控制台错误；无 WorkBuddy 请求；
+- 截图见 `qa/merged-*.png`。
