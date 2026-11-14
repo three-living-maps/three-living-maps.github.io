@@ -40,7 +40,7 @@
 1. **直接在 GitHub 编辑**（需要 GitHub 账号）
    - `js/data.js`：内容主文件
    - `index.html`：外壳 / 首页文案
-   - 组织成员可直接推送；其他人会自动 fork 并提交 PR。
+   - 组织成员需有仓库 **Write** 权限，才可直接推送；其他人会自动 fork 并提交 PR。
 2. **参与编辑页**（站内 `#/edit`）
    - 任何人都可以在浏览器里修改完整 JSON、本地预览、复制或下载 `data.js`；
    - 本地修改不会自动上线，需要提交 GitHub PR / Issue。
@@ -49,6 +49,8 @@
    - 或在 `#/edit` 页点「提交修改建议 Issue」。
 
 > 纯静态站点没有后端，无法让匿名访客直接改写线上文件；上面的方式是静态站点的“所有人可编辑”实现。若需要匿名即时写入，需要另接数据库 / 服务端。
+
+**权限**：组织成员需要在仓库 **Settings → Collaborators** 或组织 **Member privileges → Base permissions** 获得 **Write** 权限；没有 Write 权限时，请走 fork + PR。
 
 ## 日常更新
 

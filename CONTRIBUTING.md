@@ -10,7 +10,9 @@
 - 首页 / 外壳：[`index.html`](https://github.com/three-living-maps/three-living-maps.github.io/edit/main/index.html)
 - 关系网络：[`js/domain-network.js`](https://github.com/three-living-maps/three-living-maps.github.io/edit/main/js/domain-network.js)
 
-组织成员可直接提交；其他人会被自动 fork，提交 Pull Request 后由维护者合并。
+组织成员需要有仓库 **Write** 权限才可直接提交；其他人会被自动 fork，提交 Pull Request 后由维护者合并。
+
+权限入口：仓库 **Settings → Collaborators**，或组织 **Settings → Member privileges → Base permissions** 设为 **Write**。
 
 ### 2. 站内「参与编辑」页
 

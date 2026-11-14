@@ -379,7 +379,7 @@
     main.appendChild(vline);
 
     main.appendChild(el("h2", "section-h", "公开编辑"));
-    main.appendChild(el("p", "map-entry-hint", "本站内容保存在 GitHub 仓库。任何访客都可以在「参与编辑」页本地修改、预览并复制；有 GitHub 账号可直接编辑或发起 PR，组织成员可直接推送。"));
+    main.appendChild(el("p", "map-entry-hint", "本站内容保存在 GitHub 仓库。任何访客都可以在「参与编辑」页本地修改、预览并复制；有 GitHub 账号可直接编辑或发起 PR，组织成员（需 Write 权限）可直接推送。"));
     const editCta = el("a", "btn btn-primary", "进入参与编辑页 →");
     editCta.href = "#/edit";
     main.appendChild(editCta);
@@ -901,7 +901,7 @@
 
     const intro = el("section", "edit-panel");
     intro.appendChild(el("h2", null, "公开编辑方式"));
-    intro.appendChild(el("p", "edit-note", "直接编辑（需要 GitHub 账号）：组织成员可直接推送；其他 GitHub 用户会被自动 fork 并提交 Pull Request。匿名访客可以使用下方的本地编辑器，把改动导出后交给小组或贴到 Issue。"));
+    intro.appendChild(el("p", "edit-note", "直接编辑（需要 GitHub 账号）：组织成员需有仓库 Write 权限，可直接推送；其他 GitHub 用户会被自动 fork 并提交 Pull Request。匿名访客可以使用下方的本地编辑器，把改动导出后交给小组或贴到 Issue。"));
     const actions = el("div", "edit-actions");
     function extLink(href, text, primary) {
       const a = el("a", "btn " + (primary ? "btn-primary" : "btn-outline"), text);
