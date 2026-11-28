@@ -166,6 +166,31 @@
       body.appendChild(wrap);
     }
 
+    // 资源档案（生态条目：形式 / 语言 / 难度 / 费用 / 入口）
+    const profile = entry.profile || det.profile || null;
+    if (profile) {
+      body.appendChild(el("h3", null, "资源档案"));
+      const box = el("div", "eco-profile");
+      Object.keys(profile).forEach(k => {
+        const v = String(profile[k] == null ? "" : profile[k]);
+        if (!v) return;
+        const row = el("div", "eco-profile-row");
+        row.appendChild(el("span", "eco-profile-k", k));
+        if (/^https?:\/\//.test(v)) {
+          const a = el("a", "eco-profile-v", v);
+          a.href = v;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          row.appendChild(a);
+        } else {
+          row.appendChild(el("span", "eco-profile-v", v));
+        }
+        box.appendChild(row);
+      });
+      if (box.childNodes.length) body.appendChild(box);
+      body.appendChild(el("p", "map-entry-hint", "档案字段为初稿，入口与费用信息待核实（见来源）。"));
+    }
+
     // 基本说明
     body.appendChild(el("h3", null, "基本说明"));
     (det.basic || []).forEach(t => body.appendChild(el("p", null, t)));
@@ -323,6 +348,12 @@
 
     card.appendChild(el("h3", "card-name", entry.name));
     card.appendChild(el("p", "card-summary", entry.summary));
+    if (entry.profile) {
+      const bits = [];
+      if (entry.profile["形式"]) bits.push(entry.profile["形式"]);
+      if (entry.profile["难度"]) bits.push(entry.profile["难度"]);
+      if (bits.length) card.appendChild(el("p", "card-profile", bits.join(" · ")));
+    }
     card.appendChild(el("span", "card-more", "查看详情 →"));
 
     card.addEventListener("click", () => openEntry(entry.id, { trigger: card }));
@@ -386,6 +417,36 @@
   }
 
   // ---------- 页面：三张地图 ----------
+  /* 资源组合路线：把生态条目串成带顺序的路线，每站一个建议的上手小任务 */
+  function renderBundles() {
+    const bundles = D.resourceBundles || [];
+    if (!bundles.length) return;
+    main.appendChild(el("h2", "section-h", "资源组合路线"));
+    main.appendChild(el("p", "map-entry-hint", "三类条目怎么搭配着用：每条路线把资源串成一条顺序，每站带一个建议的上手小任务，点击直达条目。组合为本组建议的搭配顺序，尚未逐站实践。"));
+    const grid = el("div", "bundle-grid");
+    bundles.forEach(b => {
+      const card = el("div", "bundle-card");
+      card.appendChild(el("h3", "bundle-name", b.name));
+      if (b.tag) card.appendChild(el("p", "bundle-tag", b.tag));
+      const ol = el("ol", "bundle-steps");
+      (b.steps || []).forEach((s, i) => {
+        const li = el("li", "bundle-step");
+        const target = entryById[s.to];
+        const btn = el("button", "bundle-target");
+        btn.type = "button";
+        btn.textContent = (target ? (target.num ? target.num + " " : "") + target.name : s.to) + " →";
+        btn.addEventListener("click", () => openEntry(s.to, { trigger: btn }));
+        li.appendChild(el("span", "bundle-no", String(i + 1)));
+        li.appendChild(btn);
+        if (s.task) li.appendChild(el("p", "bundle-task", s.task));
+        ol.appendChild(li);
+      });
+      card.appendChild(ol);
+      grid.appendChild(card);
+    });
+    main.appendChild(grid);
+  }
+
   function renderMap(mapId) {
     const m = D.maps[mapId];
     main.textContent = "";
@@ -397,6 +458,15 @@
       main.appendChild(window.DomainNetwork.render());
       main.appendChild(el("h2", "section-h", "全部条目（按类别）"));
       main.appendChild(el("p", "map-entry-hint", "网络中的领域节点与下方卡片是同一批条目；点击任一入口都能查看详情。"));
+    }
+
+    if (mapId === "ecology") {
+      if (window.EcologyNetwork && typeof window.EcologyNetwork.render === "function") {
+        main.appendChild(window.EcologyNetwork.render());
+      }
+      renderBundles();
+      main.appendChild(el("h2", "section-h", "全部条目（按类别）"));
+      main.appendChild(el("p", "map-entry-hint", "网络中的资源节点与下方卡片是同一批条目；点击任一入口都能查看详情。"));
     }
 
     const categories = [];

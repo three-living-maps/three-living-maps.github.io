@@ -24,8 +24,8 @@ window.MAPS_DATA = {
       "id": "ecology",
       "name": "生态地图",
       "accent": "green",
-      "purpose": "整理学习资源、工具与社区，以及它们与领域知识的关系：去哪里学？用什么练？谁在推动这个方向？",
-      "categoryNote": "分类：学习资源 / 工具与社区"
+      "purpose": "整理学习资源、工具与社区，以及它们与领域知识的关系：去哪里学？用什么练？谁在推动这个方向？下方资源网络把三类生态条目与四个领域知识锚点连成一张网，可按类别筛选，也可按「我想学什么」反查资源。",
+      "categoryNote": "分类：学习资源 / 实践工具 / 社区与前沿 · 点击网络节点或卡片查看详情"
     },
     "cognition": {
       "id": "cognition",
@@ -49,6 +49,69 @@ window.MAPS_DATA = {
     "使用问题",
     "其他建议",
     "编辑建议"
+  ],
+  "resourceBundles": [
+    {
+      "id": "math-intuition",
+      "name": "数学直觉包",
+      "tag": "先用动画建立直觉，再跟系统课与练习落地",
+      "steps": [
+        {
+          "to": "ecosystem:3b1b",
+          "task": "看「线性代数的本质」前几集，建立「矩阵 = 空间变换」的直觉。"
+        },
+        {
+          "to": "ecosystem:mit-1806",
+          "task": "跟读 MIT 18.06 前几讲讲义，把直觉落到行列式与基变换。"
+        },
+        {
+          "to": "ecosystem:khan-academy",
+          "task": "在可汗学院做概率统计分步练习，补上做题手感。"
+        }
+      ]
+    },
+    {
+      "id": "hands-on",
+      "name": "动手包",
+      "tag": "零配置起步，跑通一次最小训练闭环",
+      "steps": [
+        {
+          "to": "ecosystem:jupyter-colab",
+          "task": "打开 Colab 新建 Notebook，跑通第一格代码。"
+        },
+        {
+          "to": "ecosystem:numpy",
+          "task": "用 NumPy 创建数组，做一次矩阵乘法。"
+        },
+        {
+          "to": "ecosystem:scikit-learn",
+          "task": "在入门数据集上跑通「划分 → 训练 → 评估」。"
+        },
+        {
+          "to": "ecosystem:matplotlib",
+          "task": "把训练过程中的损失变化画成曲线。"
+        }
+      ]
+    },
+    {
+      "id": "go-further",
+      "name": "进阶包",
+      "tag": "从概念全景到真实数据实战",
+      "steps": [
+        {
+          "to": "ecosystem:watermelon-book",
+          "task": "读西瓜书「模型评估与选择」一章，对照领域地图 D07–D15。"
+        },
+        {
+          "to": "ecosystem:d2l",
+          "task": "跟《动手学深度学习》实现线性模型与一个小神经网络。"
+        },
+        {
+          "to": "ecosystem:kaggle",
+          "task": "选一个入门数据集，完成一次完整提交。"
+        }
+      ]
+    }
   ],
   "entries": [
     {
@@ -175,6 +238,10 @@ window.MAPS_DATA = {
           {
             "to": "domain:representation",
             "reason": "特征与表示最终都要写成向量或矩阵，才能进入模型。"
+          },
+          {
+            "to": "ecosystem:mit-1806",
+            "reason": "MIT 18.06 提供矩阵与向量的完整系统课程。"
           }
         ],
         "sources": [
@@ -372,6 +439,10 @@ window.MAPS_DATA = {
           {
             "to": "domain:representation",
             "reason": "标注与原始数据决定了可以构造哪些特征。"
+          },
+          {
+            "to": "ecosystem:pandas",
+            "reason": "pandas 常用于读取、检查与清洗带标注的数据表。"
           }
         ],
         "sources": [
@@ -625,6 +696,10 @@ window.MAPS_DATA = {
           {
             "to": "ecosystem:numpy",
             "reason": "可以用 NumPy 手写并验证损失函数的计算。"
+          },
+          {
+            "to": "ecosystem:matplotlib",
+            "reason": "Matplotlib 把损失下降画成曲线，是观察优化的眼睛。"
           }
         ],
         "sources": [
@@ -857,6 +932,10 @@ window.MAPS_DATA = {
           {
             "to": "domain:training-pipeline",
             "reason": "数据划分是训练流程的固定步骤。"
+          },
+          {
+            "to": "ecosystem:scikit-learn",
+            "reason": "train_test_split 等划分工具来自 scikit-learn。"
           }
         ],
         "sources": [
@@ -1042,6 +1121,10 @@ window.MAPS_DATA = {
           {
             "to": "ecosystem:kaggle",
             "reason": "Kaggle Notebook 提供了现成的训练与评估环境。"
+          },
+          {
+            "to": "ecosystem:jupyter-colab",
+            "reason": "Jupyter / Colab 提供跑通最小训练闭环的现成环境。"
           }
         ],
         "sources": [
@@ -1129,6 +1212,13 @@ window.MAPS_DATA = {
       "num": "E01",
       "short": "WaytoAGI",
       "role": "AI 设计师",
+      "profile": {
+        "形式": "综合资源门户",
+        "语言": "中文为主",
+        "难度": "入门",
+        "费用": "免费",
+        "入口": "https://www.waytoagi.com/"
+      },
       "roles": [
         {
           "role": "AI 科学家",
@@ -1152,12 +1242,16 @@ window.MAPS_DATA = {
           {
             "to": "domain:supervised-learning",
             "reason": "当需要了解 AI 全貌或寻找学习路线时，可作补充入口（关系待进一步核实）。"
+          },
+          {
+            "to": "ecosystem:d2l",
+            "reason": "从综合入口进入具体教材的示例（关系待核实）。"
           }
         ],
         "sources": [
           {
             "label": "入口：https://www.waytoagi.com/（本组尚未阅读具体材料，标为「待阅读」）。",
-            "url": "https://www.waytoagi.com/（本组尚未阅读具体材料"
+            "url": "https://www.waytoagi.com/"
           }
         ],
         "understanding": "本组目前只确认该入口公开可访问，尚未阅读其具体内容，不形成任何阅读收获。",
@@ -1176,6 +1270,13 @@ window.MAPS_DATA = {
       "num": "E02",
       "short": "3Blue1Brown",
       "role": "AI 科学家",
+      "profile": {
+        "形式": "视频系列（动画讲解）",
+        "语言": "英语（有中文字幕）",
+        "难度": "入门",
+        "费用": "免费",
+        "入口": "https://www.3blue1brown.com/"
+      },
       "roles": [
         {
           "role": "AI 科学家",
@@ -1199,6 +1300,10 @@ window.MAPS_DATA = {
           {
             "to": "domain:linear-algebra",
             "reason": "帮助理解线性代数（矩阵、向量、变换）的直观含义。"
+          },
+          {
+            "to": "ecosystem:mit-1806",
+            "reason": "与 MIT 18.06 互补：先用动画建立直觉，再跟系统课程落到体系。"
           }
         ],
         "sources": [
@@ -1223,6 +1328,13 @@ window.MAPS_DATA = {
       "num": "E03",
       "short": "吴恩达课程",
       "role": "AI 科学家",
+      "profile": {
+        "形式": "在线课程（视频 + 测验 + 编程实验）",
+        "语言": "英语（有字幕）",
+        "难度": "入门",
+        "费用": "旁听免费（证书收费，待核实）",
+        "入口": "https://www.coursera.org/specializations/machine-learning-introduction"
+      },
       "roles": [
         {
           "role": "AI 科学家",
@@ -1250,6 +1362,10 @@ window.MAPS_DATA = {
           {
             "to": "domain:probability",
             "reason": "课程会涉及必要的概率统计基础，可与领域地图对照学习。"
+          },
+          {
+            "to": "ecosystem:scikit-learn",
+            "reason": "课程实验里的经典方法可用 scikit-learn 快速复现。"
           }
         ],
         "sources": [
@@ -1267,13 +1383,20 @@ window.MAPS_DATA = {
     {
       "id": "ecosystem:numpy",
       "map": "ecology",
-      "category": "工具与社区",
+      "category": "实践工具",
       "name": "NumPy",
       "summary": "Python 下做矩阵运算、处理数据的标准库。",
       "status": "待核实",
       "num": "E04",
       "short": "NumPy",
       "role": "AI 工程师",
+      "profile": {
+        "形式": "Python 库",
+        "语言": "英语文档（社区有中文翻译）",
+        "难度": "入门",
+        "费用": "免费开源",
+        "入口": "https://numpy.org/"
+      },
       "roles": [
         {
           "role": "AI 科学家",
@@ -1301,6 +1424,14 @@ window.MAPS_DATA = {
           {
             "to": "domain:gradient-descent",
             "reason": "可用 NumPy 实现梯度下降。"
+          },
+          {
+            "to": "ecosystem:pandas",
+            "reason": "pandas 构建在 NumPy 数组之上，提供更高层的表格抽象。"
+          },
+          {
+            "to": "ecosystem:matplotlib",
+            "reason": "Matplotlib 可直接可视化 NumPy 数组，一两行代码出图。"
           }
         ],
         "sources": [
@@ -1318,13 +1449,20 @@ window.MAPS_DATA = {
     {
       "id": "ecosystem:kaggle",
       "map": "ecology",
-      "category": "工具与社区",
+      "category": "社区与前沿",
       "name": "Kaggle",
       "summary": "提供公开数据集、教程与竞赛的数据科学社区。",
       "status": "待核实",
       "num": "E05",
       "short": "Kaggle",
       "role": "AI 工程师",
+      "profile": {
+        "形式": "社区平台（数据集 + Notebook + 竞赛）",
+        "语言": "英语",
+        "难度": "入门 ~ 进阶",
+        "费用": "免费",
+        "入口": "https://www.kaggle.com/"
+      },
       "roles": [
         {
           "role": "AI 科学家",
@@ -1348,6 +1486,14 @@ window.MAPS_DATA = {
           {
             "to": "domain:data-annotation",
             "reason": "平台上的数据集展示了真实标注的格式与规模。"
+          },
+          {
+            "to": "ecosystem:pytorch",
+            "reason": "Kaggle Notebook 可直接用 PyTorch 做竞赛练习。"
+          },
+          {
+            "to": "ecosystem:jupyter-colab",
+            "reason": "Kaggle Notebook 本身就是托管好的 Jupyter 环境。"
           }
         ],
         "sources": [
@@ -1360,6 +1506,754 @@ window.MAPS_DATA = {
         "application": "",
         "questions": "平台上的入门数据集与本选题的匹配程度，待使用后确认。",
         "learningEntry": "可选择一个入门数据集，在 Notebook 中跑通「读数据 → 训练 → 评估」流程。"
+      }
+    },
+    {
+      "id": "ecosystem:d2l",
+      "map": "ecology",
+      "category": "学习资源",
+      "name": "《动手学深度学习》（d2l.ai）",
+      "summary": "数学推导与可运行代码结合的开源深度学习教材。",
+      "status": "待阅读",
+      "num": "E06",
+      "short": "动手学深度学习",
+      "role": "AI 工程师",
+      "profile": {
+        "形式": "开源教材（网页 + 代码 + 配套视频）",
+        "语言": "中文 / 英文双语",
+        "难度": "入门 ~ 进阶",
+        "费用": "免费",
+        "入口": "https://zh.d2l.ai/"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "关注每个模型背后的数学推导——教材把公式与实现放在同一页对照。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "跟代码从线性回归写到神经网络，理解框架替我们封装了什么。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "当作「AI 能力速查手册」，按产品需要查阅对应章节。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "《动手学深度学习》（Dive into Deep Learning，d2l.ai）是多位作者维护的开源教材：每一节把数学推导与可运行代码放在一起讲，并附讨论区与配套视频。有官方中文版，可在线免费阅读。"
+        ],
+        "relation": "它补上「学了数学之后怎么用代码落地」这一段：领域地图里的线性代数、梯度下降，在这里都变成能跑起来的程序。",
+        "related": [
+          {
+            "to": "domain:supervised-learning",
+            "reason": "教材以监督学习与神经网络为主线展开。"
+          },
+          {
+            "to": "domain:gradient-descent",
+            "reason": "优化章节从零实现梯度下降，是「数学 → 代码」的直通道。"
+          },
+          {
+            "to": "ecosystem:pytorch",
+            "reason": "教材示例代码基于 PyTorch 等框架实现。"
+          },
+          {
+            "to": "ecosystem:ng-ml-course",
+            "reason": "与吴恩达课程同为系统入门路线：一个偏课程讲授，一个偏代码动手。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "官方入口 zh.d2l.ai（本组尚未系统阅读，标待阅读）。",
+            "url": "https://zh.d2l.ai/"
+          }
+        ],
+        "understanding": "本组确认该教材公开可访问、社区口碑良好，尚未逐章阅读与运行代码。",
+        "application": "",
+        "questions": "中文版与英文版的章节进度是否一致，待阅读后确认。",
+        "learningEntry": "先读「线性回归」一节，把书中代码在 Notebook 里跑一遍，并改动一个超参数观察变化。"
+      }
+    },
+    {
+      "id": "ecosystem:lihang-sml",
+      "map": "ecology",
+      "category": "学习资源",
+      "name": "李航《统计学习方法》",
+      "summary": "以数学推导为主线讲解监督学习方法的经典中文教材。",
+      "status": "待阅读",
+      "num": "E07",
+      "short": "统计学习方法",
+      "role": "AI 科学家",
+      "profile": {
+        "形式": "纸质教材（第二版）",
+        "语言": "中文",
+        "难度": "进阶（数学密度高）",
+        "费用": "购书（图书馆可借）",
+        "入口": "纸质教材，无官方在线入口"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "逐章啃推导：模型、策略（损失与目标）、算法三段式正是理论骨架。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "把书中方法与 scikit-learn 的实现对照，理解默认参数背后的含义。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "了解即可——知道每个方法族的适用形态，不必逐式推导。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "《统计学习方法》（李航著）系统讲解监督学习的主要方法，每章按「模型 — 策略 — 算法」三段展开：模型长什么样、损失与目标函数怎么定义、怎么求解。第二版补充了无监督方法。特点是推导密集、篇幅紧凑，适合在入门课程之后补数学深度。"
+        ],
+        "relation": "入门课回答「是什么」，这本书回答「为什么是这样」：领域地图里损失函数、分类与回归等条目背后的推导在这里补全。",
+        "related": [
+          {
+            "to": "domain:supervised-learning",
+            "reason": "全书围绕监督学习方法展开。"
+          },
+          {
+            "to": "domain:loss-function",
+            "reason": "每种方法的「策略」一节就是在定义损失与目标函数。"
+          },
+          {
+            "to": "ecosystem:watermelon-book",
+            "reason": "与西瓜书互补：一个重推导纵深，一个重概念全景。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "通行中文教材（第二版，清华大学出版社）；本组尚未逐章核对，标待阅读。",
+            "url": null
+          }
+        ],
+        "understanding": "本组了解该书定位与口碑，尚未系统读完并整理推导笔记。",
+        "application": "",
+        "questions": "第二版新增的无监督部分与领域地图 D11 的对应关系，待阅读后确认。",
+        "learningEntry": "从「感知机」一章读起，补全「损失 → 学习规则」的推导链。"
+      }
+    },
+    {
+      "id": "ecosystem:mit-1806",
+      "map": "ecology",
+      "category": "学习资源",
+      "name": "MIT 18.06 线性代数（Gilbert Strang）",
+      "summary": "Gilbert Strang 主讲的线性代数经典公开课，视频与讲义公开。",
+      "status": "待阅读",
+      "num": "E08",
+      "short": "MIT 18.06",
+      "role": "AI 科学家",
+      "profile": {
+        "形式": "大学公开课（视频 + 讲义 + 习题）",
+        "语言": "英语（有社区字幕）",
+        "难度": "入门 ~ 进阶",
+        "费用": "免费",
+        "入口": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "关注列空间、特征值与奇异值分解——它们后来都是机器学习的常用语言。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "把讲义里的推导用 NumPy 逐条验证，形成肌肉记忆。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "了解即可——能读懂「数据是矩阵」这一表示即可支撑协作。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "MIT 18.06（Linear Algebra, Gilbert Strang 主讲）是线性代数最著名的公开课之一，视频、讲义与习题在 MIT OpenCourseWare 公开。讲授从方程组与向量空间讲到特征值与奇异值分解，强调几何直觉与结构性理解。"
+        ],
+        "relation": "它是领域地图「线性代数：矩阵与向量」的完整课程版：3Blue1Brown 负责直觉，这门课负责体系与习题。",
+        "related": [
+          {
+            "to": "domain:linear-algebra",
+            "reason": "系统讲授矩阵、向量与线性变换，是该条目的完整课程支撑。"
+          },
+          {
+            "to": "ecosystem:3b1b",
+            "reason": "与 3Blue1Brown 互补：先用动画建立直觉，再跟本课落到体系与习题。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "MIT OpenCourseWare 公开课程页（本组尚未跟读，标待阅读）。",
+            "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+          }
+        ],
+        "understanding": "本组了解该课程定位，尚未跟读并完成习题。",
+        "application": "",
+        "questions": "新版 18.06 与 OCW 经典版的差异，待核实。",
+        "learningEntry": "先看前四讲（方程组的行图像与列图像），配合 3B1B「线性代数的本质」交叉验证直觉。"
+      }
+    },
+    {
+      "id": "ecosystem:khan-academy",
+      "map": "ecology",
+      "category": "学习资源",
+      "name": "可汗学院（Khan Academy）",
+      "summary": "分步讲解加即时练习的免费平台，适合补概率统计与微积分基础。",
+      "status": "待阅读",
+      "num": "E09",
+      "short": "可汗学院",
+      "role": "AI 工程师",
+      "profile": {
+        "形式": "交互学习平台（短视频 + 分步练习）",
+        "语言": "英语（部分内容有中文字幕）",
+        "难度": "基础",
+        "费用": "免费",
+        "入口": "https://www.khanacademy.org/"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "用它的统计单元补齐「分布、期望、方差」的手算基础，推导才立得住。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "微积分单元的导数练习是理解梯度与优化的前置台阶。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "了解即可——需要时可快速定位对应基础模块给协作者。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "可汗学院是免费学习平台，把知识点拆成 5–10 分钟的短视频加即时练习，答错会给分步提示。其概率统计与微积分单元覆盖机器学习所需的数学前置基础，适合「哪里不会补哪里」。"
+        ],
+        "relation": "它填补「课程与教材覆盖不到的基础漏洞」：领域地图的概率统计、梯度下降都假设这些前置知识，缺了就在这里补。",
+        "related": [
+          {
+            "to": "domain:probability",
+            "reason": "概率与统计单元提供从零开始的分步练习。"
+          },
+          {
+            "to": "domain:gradient-descent",
+            "reason": "微积分单元的导数部分是理解梯度的前置基础。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "官方入口 khanacademy.org（本组尚未系统使用，标待阅读）。",
+            "url": "https://www.khanacademy.org/"
+          }
+        ],
+        "understanding": "本组了解平台形式，尚未针对薄弱单元完成练习。",
+        "application": "",
+        "questions": "统计单元与课程要求的匹配度，待练习后确认。",
+        "learningEntry": "做一次「概率与统计」单元的分级测验，按结果决定补哪些小节。"
+      }
+    },
+    {
+      "id": "ecosystem:watermelon-book",
+      "map": "ecology",
+      "category": "学习资源",
+      "name": "周志华《机器学习》（西瓜书）",
+      "summary": "中文机器学习全景教材，覆盖模型评估、泛化与主要方法族。",
+      "status": "待阅读",
+      "num": "E10",
+      "short": "西瓜书",
+      "role": "AI 科学家",
+      "profile": {
+        "形式": "纸质教材",
+        "语言": "中文",
+        "难度": "入门 ~ 进阶",
+        "费用": "购书（图书馆可借）",
+        "入口": "纸质教材，无官方在线入口"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "重点读模型评估与统计学习基础章节，把泛化理论的地基打牢。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "按方法族（树、SVM、贝叶斯）查阅，配合工具文档落地。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "用它的概念版图与术语表支撑跨角色沟通。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "《机器学习》（周志华著，因封面俗称「西瓜书」）是广泛使用的中文教材：前几章讲机器学习基本概念与模型评估（泛化、欠过拟合、交叉验证、指标），之后按方法族展开。叙述偏概念与直觉，推导适量，适合建立全景地图。"
+        ],
+        "relation": "它给领域地图 D07–D15 那一圈「评估与泛化」概念提供中文全景叙述，是概念版图的对照本。",
+        "related": [
+          {
+            "to": "domain:supervised-learning",
+            "reason": "前几章以监督学习为主线组织概念版图。"
+          },
+          {
+            "to": "domain:generalization",
+            "reason": "「模型评估与选择」一章与该条目直接对应。"
+          },
+          {
+            "to": "domain:overfitting",
+            "reason": "欠拟合 / 过拟合与复杂度权衡在书中反复出现。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "通行中文教材（清华大学出版社）；本组尚未逐章核对，标待阅读。",
+            "url": null
+          }
+        ],
+        "understanding": "本组了解该书定位，尚未通读，重点章节待读。",
+        "application": "",
+        "questions": "「模型评估与选择」一章的习题是否适合作为小组共练材料，待试做后确认。",
+        "learningEntry": "先读第 2 章（模型评估与选择），边读边对照领域地图 D07–D15 的条目。"
+      }
+    },
+    {
+      "id": "ecosystem:scikit-learn",
+      "map": "ecology",
+      "category": "实践工具",
+      "name": "scikit-learn",
+      "summary": "Python 经典机器学习库：几行代码完成训练、划分与评估。",
+      "status": "待核实",
+      "num": "E11",
+      "short": "scikit-learn",
+      "role": "AI 工程师",
+      "profile": {
+        "形式": "Python 库（附官方文档与教程）",
+        "语言": "英语文档（社区有中文翻译）",
+        "难度": "入门",
+        "费用": "免费开源",
+        "入口": "https://scikit-learn.org/"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "用最小代码验证想法：换模型、换指标，快速看结论是否稳健。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "fit / score / predict 的统一接口让训练与评估流程标准化。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "了解即可——知道「一行代码换模型」对原型验证意味着什么。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "scikit-learn 是 Python 经典机器学习库，提供统一的 fit / predict / score 接口，内置数据划分（train_test_split）、预处理、常用模型与评估指标（混淆矩阵、精确率 / 召回率等）。几行代码就能跑通一次完整的监督学习闭环。"
+        ],
+        "relation": "它是领域地图「训练流程」「数据划分」「评估指标」的现成实现：纸上的流程图在这里变成一个下午能跑通的脚本。",
+        "related": [
+          {
+            "to": "domain:supervised-learning",
+            "reason": "用最小代码跑通「数据 → 模型 → 预测」的监督学习闭环。"
+          },
+          {
+            "to": "domain:train-val-test",
+            "reason": "train_test_split 等工具让数据划分成为一行代码。"
+          },
+          {
+            "to": "domain:metrics",
+            "reason": "内置混淆矩阵、精确率 / 召回率等指标的现成实现。"
+          },
+          {
+            "to": "ecosystem:numpy",
+            "reason": "数据接口就是 NumPy 数组，二者天然配套。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "官方文档 scikit-learn.org（本组尚未逐条核对用法，标待核实）。",
+            "url": "https://scikit-learn.org/"
+          }
+        ],
+        "understanding": "本组了解其定位与接口风格，尚未完整用它跑通一个带评估的任务。",
+        "application": "",
+        "questions": "从 scikit-learn 过渡到 PyTorch 时，哪些流程习惯可以保留，待实践后总结。",
+        "learningEntry": "在入门数据集上用三行核心代码跑通：划分 → fit → score。"
+      }
+    },
+    {
+      "id": "ecosystem:pandas",
+      "map": "ecology",
+      "category": "实践工具",
+      "name": "pandas",
+      "summary": "Python 表格数据处理库：读取、清洗、变换带标注的数据。",
+      "status": "待核实",
+      "num": "E12",
+      "short": "pandas",
+      "role": "AI 工程师",
+      "profile": {
+        "形式": "Python 库",
+        "语言": "英语文档（社区有中文翻译）",
+        "难度": "入门",
+        "费用": "免费开源",
+        "入口": "https://pandas.pydata.org/"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "做数据侧写（缺失、分布、异常）时，它比手写统计快得多。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "读表、清洗、聚合、导出——训练前的数据整理基本都由它完成。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "了解即可——知道「数据进来先过 pandas」这个习惯即可。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "pandas 是 Python 的表格数据处理库，提供 DataFrame 抽象：读取 CSV / Excel，筛选与清洗，分组统计，再喂给模型。它是「原始数据 → 可训练数据」这一段的主力工具。"
+        ],
+        "relation": "领域地图「数据与标注」的准备环节、训练流程的第一步，在实践里通常就是一段 pandas 代码。",
+        "related": [
+          {
+            "to": "ecosystem:numpy",
+            "reason": "构建在 NumPy 数组之上，提供更高层的表格抽象。"
+          },
+          {
+            "to": "domain:data-annotation",
+            "reason": "读取、检查、清洗带标注的数据表是它的主场。"
+          },
+          {
+            "to": "domain:training-pipeline",
+            "reason": "数据准备是训练流程的起点，pandas 常驻第一步。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "官方文档 pandas.pydata.org（本组尚未逐条核对用法，标待核实）。",
+            "url": "https://pandas.pydata.org/"
+          }
+        ],
+        "understanding": "本组了解其定位，尚未完整完成一次「读表 → 清洗 → 导出」的练习。",
+        "application": "",
+        "questions": "多大的数据规模下 pandas 会开始吃力，待实践后补充经验。",
+        "learningEntry": "读一份 CSV，完成三件事：看缺失值、按类别计数、导出清洗后的表。"
+      }
+    },
+    {
+      "id": "ecosystem:matplotlib",
+      "map": "ecology",
+      "category": "实践工具",
+      "name": "Matplotlib",
+      "summary": "Python 绘图库：把损失曲线、指标与数据分布画出来。",
+      "status": "待核实",
+      "num": "E13",
+      "short": "Matplotlib",
+      "role": "AI 工程师",
+      "profile": {
+        "形式": "Python 库",
+        "语言": "英语文档",
+        "难度": "入门",
+        "费用": "免费开源",
+        "入口": "https://matplotlib.org/"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "看图判断收敛与过拟合，比只看最终数字可靠得多。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "损失曲线、指标对比、数据分布图——训练的「眼睛」。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "把实验结果整理成可读图表，讲给非技术同伴。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "Matplotlib 是 Python 最基础的绘图库：折线图、散点图、直方图几行代码出图。机器学习实践里最常用的两张图——损失随训练轮数的下降曲线、数据分布直方图——都靠它。"
+        ],
+        "relation": "它把「优化」「实验记录」变成看得见的东西：梯度下降有没有在工作、这次实验比上次好在哪，画出来才知道。",
+        "related": [
+          {
+            "to": "domain:gradient-descent",
+            "reason": "把每轮损失画成曲线，是观察优化过程的眼睛。"
+          },
+          {
+            "to": "domain:experiment-record",
+            "reason": "实验记录里的图表基本由它生成。"
+          },
+          {
+            "to": "ecosystem:numpy",
+            "reason": "直接可视化 NumPy 数组，与数值计算天然衔接。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "官方文档 matplotlib.org（本组尚未逐条核对用法，标待核实）。",
+            "url": "https://matplotlib.org/"
+          }
+        ],
+        "understanding": "本组会用基础绘图，样式定制与多子图布局尚不熟练。",
+        "application": "",
+        "questions": "什么时候值得学更现代的绘图库，待基础用法熟练后再评估。",
+        "learningEntry": "为一次（哪怕很小的）训练画出损失曲线，并保存为图片归档。"
+      }
+    },
+    {
+      "id": "ecosystem:jupyter-colab",
+      "map": "ecology",
+      "category": "实践工具",
+      "name": "Jupyter Notebook 与 Google Colab",
+      "summary": "浏览器里写代码、看结果的交互环境；Colab 免配置还提供 GPU。",
+      "status": "待核实",
+      "num": "E14",
+      "short": "Jupyter / Colab",
+      "role": "AI 工程师",
+      "profile": {
+        "形式": "交互编程环境（本地 / 云端）",
+        "语言": "界面支持多语言",
+        "难度": "入门",
+        "费用": "免费（高级算力收费）",
+        "入口": "https://colab.research.google.com/"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "在 Notebook 里边推边算，数学直觉与代码验证同屏进行。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "Colab 免装环境、自带 GPU，是「马上开始练」的最低门槛。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "Notebook 的「文字 + 代码 + 图」结构天然适合展示探索过程。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "Jupyter Notebook 是「代码格子 + 即时输出」的交互式编程环境，广泛用于数据与机器学习实验；Google Colab 是它的云端托管版：浏览器打开即用，预装常用库并免费提供有限的 GPU 算力。"
+        ],
+        "relation": "它把「开始练」的门槛降到接近零：不用配环境，第一次监督学习最小实验通常就发生在 Notebook 里。",
+        "related": [
+          {
+            "to": "ecosystem:numpy",
+            "reason": "Notebook 是用 NumPy 做数值实验的最常见载体。"
+          },
+          {
+            "to": "ecosystem:pytorch",
+            "reason": "Colab 预装 PyTorch 等主流框架，开箱即用。"
+          },
+          {
+            "to": "domain:supervised-learning",
+            "reason": "第一次监督学习最小实验通常就发生在 Notebook 里。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Colab 入口 colab.research.google.com 与 Jupyter 官网 jupyter.org（本组尚未核对免费额度，标待核实）。",
+            "url": "https://colab.research.google.com/"
+          }
+        ],
+        "understanding": "本组会用 Notebook 基本操作，Colab 的 GPU 时长与额度规则尚未核实。",
+        "application": "",
+        "questions": "免费 GPU 额度的当前限制，待使用后确认。",
+        "learningEntry": "在 Colab 新建 Notebook，跑通第一格代码，再试着装一个库重启环境。"
+      }
+    },
+    {
+      "id": "ecosystem:pytorch",
+      "map": "ecology",
+      "category": "实践工具",
+      "name": "PyTorch",
+      "summary": "主流深度学习框架：张量、自动微分与神经网络组件。",
+      "status": "待核实",
+      "num": "E15",
+      "short": "PyTorch",
+      "role": "AI 工程师",
+      "profile": {
+        "形式": "Python 框架",
+        "语言": "英语文档（官方有中文教程）",
+        "难度": "进阶",
+        "费用": "免费开源",
+        "入口": "https://pytorch.org/"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "自动微分让「改模型结构」与「重推梯度」解耦，实验迭代更快。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "张量、autograd、nn 模块——图像分类任务的标准实现栈。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "了解即可——知道它是把研究想法变成可运行原型的主流通道。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "PyTorch 是当前最主流的深度学习框架之一：张量（多维数组）负责表示与计算，autograd 自动记录运算并求梯度，nn 模块提供神经网络组件。研究界大量论文代码以它实现。"
+        ],
+        "relation": "它是「图像分类」这一典型任务落地的框架：领域地图的梯度下降在框架里由自动微分接管，训练流程由 DataLoader 等组件串起来。",
+        "related": [
+          {
+            "to": "domain:gradient-descent",
+            "reason": "自动微分把「手推梯度」变成「自动求梯度」，是框架的核心价值。"
+          },
+          {
+            "to": "domain:supervised-learning",
+            "reason": "图像分类等监督学习任务的典型实现框架。"
+          },
+          {
+            "to": "ecosystem:kaggle",
+            "reason": "Kaggle Notebook 可直接用它做竞赛练习。"
+          },
+          {
+            "to": "ecosystem:numpy",
+            "reason": "张量与 NumPy 数组可以互转，衔接数据处理与模型计算。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "官方文档 pytorch.org（本组尚未系统核对教程，标待核实）。",
+            "url": "https://pytorch.org/"
+          }
+        ],
+        "understanding": "本组了解其定位与核心概念，尚未独立完整训练一个模型。",
+        "application": "",
+        "questions": "从 scikit-learn 迁移到 PyTorch 的最小学习路径，待实践后整理。",
+        "learningEntry": "跟着官方 60 分钟入门教程走一遍，再用它重写一次线性回归。"
+      }
+    },
+    {
+      "id": "ecosystem:papers-with-code",
+      "map": "ecology",
+      "category": "社区与前沿",
+      "name": "Papers with Code",
+      "summary": "论文、代码实现与排行榜连在一起的站点，看研究如何落到实践。",
+      "status": "待阅读",
+      "num": "E16",
+      "short": "Papers with Code",
+      "role": "AI 科学家",
+      "profile": {
+        "形式": "研究社区站点（论文 + 代码 + 榜单）",
+        "语言": "英语",
+        "难度": "进阶",
+        "费用": "免费",
+        "入口": "https://paperswithcode.com/"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "按任务追踪「当前最好方法」，是文献调研的效率入口。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "论文配官方实现，复现与改造都有了起点。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "观察研究问题如何变成产品能力，寻找选题灵感。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "Papers with Code 把论文、其开源实现与各任务的排行榜（leaderboard）组织在一起：按任务（如图像分类）能看到方法谱系与当前最优结果，每篇论文尽量链接官方代码。"
+        ],
+        "relation": "它回答「谁在推动这个方向」：领域地图里的评估与泛化概念，在这里以榜单与基准的形式持续运转。",
+        "related": [
+          {
+            "to": "domain:supervised-learning",
+            "reason": "榜单上的多数任务（分类、检测）都是监督学习形态。"
+          },
+          {
+            "to": "domain:generalization",
+            "reason": "排行榜的本质是在统一基准上比较泛化表现。"
+          },
+          {
+            "to": "ecosystem:kaggle",
+            "reason": "竞赛榜单（练手）与研究榜单（前沿）互为补充。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "官方入口 paperswithcode.com（本组尚未系统使用，标待阅读）。",
+            "url": "https://paperswithcode.com/"
+          }
+        ],
+        "understanding": "本组了解站点定位，尚未围绕本选题系统检索。",
+        "application": "",
+        "questions": "图像分类榜单中哪些条目适合作为入门复现对象，待检索后确认。",
+        "learningEntry": "在站内检索一个入门级任务的榜单，读排名前三方法的摘要。"
+      }
+    },
+    {
+      "id": "ecosystem:huggingface",
+      "map": "ecology",
+      "category": "社区与前沿",
+      "name": "Hugging Face",
+      "summary": "模型与数据集的托管社区，前沿实践在这里直接可用。",
+      "status": "待阅读",
+      "num": "E17",
+      "short": "Hugging Face",
+      "role": "AI 工程师",
+      "profile": {
+        "形式": "模型 / 数据集社区平台",
+        "语言": "英语",
+        "难度": "进阶",
+        "费用": "免费（托管额度收费）",
+        "入口": "https://huggingface.co/"
+      },
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "追踪开源模型的演化脉络，理解「预训练 + 微调」范式。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "数据集、模型权重、推理演示一站获取，原型验证极快。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "在演示空间（Spaces）体验前沿能力，寻找产品化灵感。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "Hugging Face 是模型与数据集的托管社区：大量公开数据集、预训练模型权重与在线演示（Spaces）集中于此，配套 transformers 等库让「下载模型 → 直接使用」成为几行代码的事。"
+        ],
+        "relation": "它把「谁在推动」变成可触摸的实践：图像分类等任务的公开数据集与示例模型在这里可以直接取用练习。",
+        "related": [
+          {
+            "to": "domain:data-annotation",
+            "reason": "托管大量带标注的公开数据集，可直接下载练习。"
+          },
+          {
+            "to": "domain:supervised-learning",
+            "reason": "图像分类等示例模型多为监督学习训练的产物。"
+          },
+          {
+            "to": "ecosystem:pytorch",
+            "reason": "托管的模型大多基于 PyTorch 等框架。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "官方入口 huggingface.co（本组尚未系统使用，标待阅读）。",
+            "url": "https://huggingface.co/"
+          }
+        ],
+        "understanding": "本组了解平台定位，尚未实际下载数据集或运行模型。",
+        "application": "",
+        "questions": "入门阶段适合从哪些小型数据集下手，待检索后确认。",
+        "learningEntry": "在数据集分区找一个图像分类数据集，读它的数据卡片（dataset card）。"
       }
     },
     {
@@ -1672,6 +2566,36 @@ window.MAPS_DATA = {
     }
   ],
   "versions": [
+    {
+      "version": "v0.9",
+      "date": "2026-11-19",
+      "summary": "生态地图拓展：新增 12 个生态条目与资源档案、分类拆为三类、新增可交互资源网络（按知识反查 + 覆盖盘点）与三条资源组合路线；领域地图与领域网络保持不变。",
+      "details": {
+        "scope": "生态地图、条目详情面板、更新记录",
+        "changes": [
+          "生态条目从 5 个扩充到 17 个：学习资源新增《动手学深度学习》、李航《统计学习方法》、MIT 18.06、可汗学院、西瓜书（E06–E10）；实践工具新增 scikit-learn、pandas、Matplotlib、Jupyter/Colab、PyTorch（E11–E15）；社区与前沿新增 Papers with Code、Hugging Face（E16–E17）；",
+          "分类由两类拆为三类：学习资源 / 实践工具 / 社区与前沿，分别对应「去哪里学 / 用什么练 / 谁在推动」；E04 NumPy 归入实践工具、E05 Kaggle 归入社区与前沿；",
+          "全部 17 个生态条目新增「资源档案」字段（形式 / 语言 / 难度 / 费用 / 入口）：详情面板显示完整档案，卡片显示形式与难度；修复 E01 WaytoAGI 来源链接中混入中文括号导致无法访问的问题；",
+          "新增生态资源关系网络（js/ecology-network.js）：17 个生态节点 + 4 个领域知识锚点（监督学习 / 线性代数 / 概率统计 / 梯度下降），与领域网络互为镜像；支持悬停高亮、点击查看详情、按类别聚焦，并新增「我想学」按知识反查与覆盖盘点（含薄弱点提示）；",
+          "新增三条资源组合路线（数学直觉包 / 动手包 / 进阶包），每站带上手小任务，可点击直达条目；",
+          "丰富 E01–E05 的生态内关联，并为 D02 / D05 / D09 / D13 / D16 补充指向新生态条目的反向关联（仅详情面板展示，不改变领域网络）。"
+        ],
+        "reason": "生态地图原本只有 5 个条目、无网络视图，是三张地图中最薄弱的一张。参照领域地图的关系网络样式拓展，同时用资源档案、按知识反查与组合路线，把「去哪里学、用什么练、谁在推动」三个问题落到可操作的程度。",
+        "issues": [
+          "新增 12 个条目与资源档案字段均为演示初稿，标「待阅读 / 待核实」，尚未逐条核对；",
+          "资源组合路线为本组建议的搭配顺序，尚未逐站实践；",
+          "生态网络的领域锚点只接入 D01–D04 四个枢纽，其余领域条目与资源的关系需在详情面板查看。"
+        ],
+        "next": [
+          "逐条阅读与核对新增生态条目的入口与说明；",
+          "实际走一遍三条组合路线并记录真实体验；",
+          "视阅读进展决定是否为更多领域条目接入资源关联。"
+        ],
+        "members": "待填写",
+        "check": "待测试",
+        "feedbackIds": []
+      }
+    },
     {
       "version": "v0.8",
       "date": "2026-11-14",
