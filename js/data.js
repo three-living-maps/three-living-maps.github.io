@@ -1,12 +1,3 @@
-/* ============================================================
- * 三张活地图 · 内容数据（由 v0.7 迁移并适配深空科技风外壳）
- * ------------------------------------------------------------
- * - 条目 ID 保持稳定；跨地图关联使用 id。
- * - 分类使用中文名，配合 js/app.js 的分区渲染。
- * - 领域地图的关系网络由 js/domain-network.js 读取 map === 'domain'
- *   与 4 个生态节点的 detail.related 自动生成。
- * ============================================================ */
-
 window.MAPS_DATA = {
   "topic": {
     "title": "数学与算法基础",
@@ -175,6 +166,10 @@ window.MAPS_DATA = {
           {
             "to": "domain:representation",
             "reason": "特征与表示最终都要写成向量或矩阵，才能进入模型。"
+          },
+          {
+            "to": "domain:numerical-computing",
+            "reason": "矩阵乘法在机器上怎样高效执行，是线性代数的工程侧。"
           }
         ],
         "sources": [
@@ -309,6 +304,10 @@ window.MAPS_DATA = {
           {
             "to": "ecosystem:3b1b",
             "reason": "3Blue1Brown 的微积分系列可帮助建立导数与梯度的直观理解。"
+          },
+          {
+            "to": "domain:numerical-computing",
+            "reason": "梯度下降的每一步都是批量矩阵运算，写法直接决定训练速度。"
           }
         ],
         "sources": [
@@ -1120,6 +1119,78 @@ window.MAPS_DATA = {
       }
     },
     {
+      "id": "domain:numerical-computing",
+      "map": "domain",
+      "category": "核心概念",
+      "name": "数值计算与性能：向量化",
+      "summary": "同一段数学，写成循环还是数组运算，速度可差千倍——差别在数据怎么放、循环由谁执行。",
+      "status": "待深入学习",
+      "num": "D18",
+      "short": "数值计算",
+      "role": "AI 工程师",
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "关注数值误差、算法复杂度与可复现性，判断结论在什么精度下成立。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "关注向量化、dtype、内存布局与编译内核，是训练提速与排查性能问题的高频环节。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "了解即可——重点是知道「写法会影响成本与响应速度」，不必亲手调优。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "同一段数学（如矩阵乘法），在 Python 里可以写成三重循环，也可以写成 A @ B；结果相同，耗时却可能相差上千倍。差别不在数学，而在数据怎么放、循环由谁执行：NumPy 数组是同类型、连续内存的 ndarray，循环由预编译的 C/Fortran 内核（BLAS/LAPACK）完成；Python 原生 list 里的每个数都是独立对象，循环每一步都要经过解释器拆箱、类型检查与函数调用。",
+          "向量化（vectorization）就是把「对每个元素做同一件事」写成数组整体运算，让循环下沉到编译代码；广播（broadcasting）让不同形状的数组按规则对齐，避免手写复制。二者是 NumPy 性能的两条腿，也是「纸上的线性代数」与「机器上的线性代数」之间的桥。"
+        ],
+        "relation": "它补上了 D02 线性代数与 E04 NumPy 之间缺失的一层：线性代数说明矩阵乘法是什么，数值计算说明它在机器上怎样被高效执行。没有这一层，「矩阵在代码里就是数组」只是一句口号；有了它，才能解释为什么写法会带来数量级的性能差，也才能理解梯度下降里的批量矩阵运算为何可行。",
+        "related": [
+          {
+            "to": "domain:linear-algebra",
+            "reason": "矩阵、向量在机器上对应 ndarray：同型、连续、可按块运算。"
+          },
+          {
+            "to": "domain:gradient-descent",
+            "reason": "梯度下降的每次参数更新都是批量矩阵运算，向量化写法直接决定训练速度。"
+          },
+          {
+            "to": "domain:representation",
+            "reason": "特征写成向量/矩阵后，能否高效计算取决于 dtype 与内存布局。"
+          },
+          {
+            "to": "ecosystem:numpy",
+            "reason": "NumPy 是这一层的标准实现；本组用 A @ B 与 np.dot 做了三档计时。"
+          },
+          {
+            "to": "cognition:matmul-experiment",
+            "reason": "300×300 矩阵乘三写法实验记录了本组对这一层的实测证据。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "NumPy 官方文档：What is NumPy?（Why is NumPy fast?）",
+            "url": "https://numpy.org/doc/stable/user/whatisnumpy.html"
+          },
+          {
+            "label": "NumPy 官方文档：Broadcasting",
+            "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+          },
+          {
+            "label": "本组实验：300×300 矩阵乘三写法计时与旋转矩阵验证（2026-12-14，见 C06）",
+            "url": null
+          }
+        ],
+        "understanding": "已用 300×300 矩阵乘实测三种写法：纯 Python 三重循环 0.9179 s、逐行 np.dot 0.0022 s、A @ B 0.00068 s（约 1356×）；旋转矩阵 R(90°)@v 误差 6e-17。能解释「同型连续内存 + 预编译内核」是主因，但尚未系统学习 BLAS 分块、缓存与多线程细节。",
+        "application": "矩阵乘法、批量梯度计算、图像与特征矩阵变换；也是理解 GPU 加速与深度学习框架底层算子的入口。",
+        "questions": "广播在什么规模下会因中间数组过大反而变慢？float32/float64 与 C 序/F 序对速度的影响有多大？",
+        "learningEntry": "先复跑 C06 的三档计时，再读 NumPy 文档「Why is NumPy fast?」与 Broadcasting，最后用向量化重写一次梯度下降。"
+      }
+    },
+    {
       "id": "ecosystem:waytoagi",
       "map": "ecology",
       "category": "学习资源",
@@ -1172,7 +1243,7 @@ window.MAPS_DATA = {
       "category": "学习资源",
       "name": "3Blue1Brown",
       "summary": "用可视化动画讲解数学的公开视频系列。",
-      "status": "待核实",
+      "status": "待阅读",
       "num": "E02",
       "short": "3Blue1Brown",
       "role": "AI 科学家",
@@ -1203,13 +1274,17 @@ window.MAPS_DATA = {
         ],
         "sources": [
           {
-            "label": "公开视频系列，常见于 YouTube 与 Bilibili 等平台，具体链接待核实。",
-            "url": null
+            "label": "3Blue1Brown 官网「线性代数的本质」专题",
+            "url": "https://www.3blue1brown.com/topics/linear-algebra"
+          },
+          {
+            "label": "3Blue1Brown 官方 Bilibili 空间",
+            "url": "https://space.bilibili.com/88461692"
           }
         ],
-        "understanding": "本组了解该资源的定位，尚未逐集观看并整理笔记。",
+        "understanding": "已核对官网专题页与 B 站官方空间，确认「线性代数的本质」系列存在且可访问；尚未逐集观看，不写观看收获。",
         "application": "",
-        "questions": "「线性代数的本质」系列中哪些集数与本选题直接相关，待观看后确认。",
+        "questions": "「线性代数的本质」第 1–4 集（向量、线性变换、矩阵乘法、行列式）与 D02/D18 直接相关，待观看后补笔记。",
         "learningEntry": "可先看「线性代数的本质」前几集，配合领域地图的「线性代数」条目。"
       }
     },
@@ -1270,7 +1345,7 @@ window.MAPS_DATA = {
       "category": "工具与社区",
       "name": "NumPy",
       "summary": "Python 下做矩阵运算、处理数据的标准库。",
-      "status": "待核实",
+      "status": "已核实",
       "num": "E04",
       "short": "NumPy",
       "role": "AI 工程师",
@@ -1290,9 +1365,10 @@ window.MAPS_DATA = {
       ],
       "detail": {
         "basic": [
-          "NumPy 提供高效的数组（ndarray）与矩阵运算，是 Python 科学计算生态的基石。把数据组织成数组、做向量化计算、加载与预处理数据，都离不开它。"
+          "NumPy 提供高效的数组（ndarray）与矩阵运算，是 Python 科学计算生态的基石。把数据组织成数组、做向量化计算、加载与预处理数据，都离不开它。",
+          "本组在 2026-12-14 用它完成 300×300 矩阵乘三写法计时：A @ B 比纯 Python 三重循环快约 1356 倍；官方文档把原因归为 vectorization（循环下沉到预编译 C 代码）与 broadcasting。"
         ],
-        "relation": "它是「数学基础」的实践入口：线性代数里的矩阵、向量在代码里就是 NumPy 数组，能把纸上的数学跑起来。",
+        "relation": "它是「数学基础」的实践入口：线性代数里的矩阵、向量在代码里就是 NumPy 数组，能把纸上的数学跑起来；也是 D18「数值计算与性能」的默认实现——同一矩阵乘，A @ B 与纯 Python 循环可差上千倍。",
         "related": [
           {
             "to": "domain:linear-algebra",
@@ -1301,18 +1377,38 @@ window.MAPS_DATA = {
           {
             "to": "domain:gradient-descent",
             "reason": "可用 NumPy 实现梯度下降。"
+          },
+          {
+            "to": "domain:numerical-computing",
+            "reason": "向量化与编译内核正是 NumPy 快的机制层。"
+          },
+          {
+            "to": "cognition:matmul-experiment",
+            "reason": "本组用三种写法对同一矩阵乘计时，验证了这条关联。"
+          },
+          {
+            "to": "cognition:evidence-grading",
+            "reason": "实验结论按 A/B/C/D 分级，本组实测为 B 级。"
           }
         ],
         "sources": [
           {
-            "label": "官方文档（numpy.org），具体链接待核实。",
+            "label": "NumPy 官方文档：What is NumPy?（含 Why is NumPy fast?）",
+            "url": "https://numpy.org/doc/stable/user/whatisnumpy.html"
+          },
+          {
+            "label": "NumPy 官方文档：Broadcasting",
+            "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+          },
+          {
+            "label": "本组实验记录 C06（2026-12-14，300×300 矩阵乘三写法计时）",
             "url": null
           }
         ],
-        "understanding": "了解其定位与基本用途，尚未完整用它完成一个学习任务。",
+        "understanding": "已用它完成 300×300 矩阵乘与旋转矩阵验证：A @ B 0.00068 s，纯 Python 三重循环 0.9179 s（约 1356×）；R(90°)@v 与 (0,1) 的最大误差 6e-17。官方文档与实测一致：主因是向量化把循环下沉到预编译代码，加上 ndarray 的同型连续内存。",
         "application": "",
-        "questions": "为什么 NumPy 的数组运算比 Python 原生循环快很多？待了解。",
-        "learningEntry": "先学会用 NumPy 创建数组、做矩阵乘法，再实现一次简单的梯度下降。"
+        "questions": "原问题「为什么 NumPy 的数组运算比 Python 原生循环快很多？」已由实验回答（B 级证据，见 C06）；新问题：广播在什么规模下会因中间数组过大反而变慢？",
+        "learningEntry": "先复跑 C06 的三档计时，再读官方文档「Why is NumPy fast?」与 Broadcasting，最后用向量化重写一次梯度下降。"
       }
     },
     {
@@ -1488,7 +1584,7 @@ window.MAPS_DATA = {
       "category": "认识修正",
       "name": "一次认识修正",
       "summary": "记录「原来的理解 → 变化来源 → 现在的理解」。",
-      "status": "待填写",
+      "status": "已核实",
       "num": "C03",
       "short": "一次认识修正",
       "role": "AI 设计师",
@@ -1519,27 +1615,39 @@ window.MAPS_DATA = {
           {
             "to": "cognition:lr-experiment",
             "reason": "实验结果是认识修正的典型素材来源。"
+          },
+          {
+            "to": "cognition:matmul-experiment",
+            "reason": "本次认识修正的主要素材来源。"
+          },
+          {
+            "to": "domain:numerical-computing",
+            "reason": "修正后的理解落在「数值计算与性能」这一层。"
           }
         ],
         "sources": [
           {
             "label": "本组自拟的教学填写框架（属本组理解，非他人观点）。",
             "url": null
+          },
+          {
+            "label": "本组实验记录 C06（2026-12-14，300×300 矩阵乘三写法计时）",
+            "url": null
           }
         ],
-        "understanding": "暂未填写，本组不虚构「已经发生的认识变化」。",
+        "understanding": "已填写（2026-12-14）：原以为 Python 与线性代数只是「先修课 + 调库」两件事；经 D02→E04 追问、C06 实验（0.9179 s → 0.00068 s，约 1356×）与旋转矩阵验证，修正为「同一种数学对象的两种载体」——纸上是符号推导，代码里是同型连续内存 + 预编译内核。",
         "application": "",
-        "questions": "",
-        "learningEntry": "当学习过程中出现「原来想错了 / 想窄了」时，回来填写这一条。",
+        "questions": "这次修正还缺哪些证据？广播的内存边界会不会推翻「向量化总是更快」？",
+        "learningEntry": "已填写一次（2026-12-14）；下一次出现「原来想错了 / 想窄了」时，继续在这条记录后追加，而不是覆盖旧判断。",
         "framework": {
-          "title": "填写框架",
+          "title": "填写框架（已按本次追问填写）",
           "items": [
-            "原来的理解是什么？",
-            "哪项资料、尝试或反馈带来了变化？",
-            "现在的理解是什么？",
-            "还有哪些问题仍然不知道？"
+            "原来的理解：Python 与线性代数只是「先修课 + 调库」的关系，数学课推公式、编程课调库，是两件事。",
+            "变化来源：D02→E04 跨图追问；300×300 矩阵乘三写法实测（0.9179 s / 0.0022 s / 0.00068 s）；旋转矩阵 R(90°)@v 数值验证。",
+            "现在的理解：同一种数学对象的两种载体——纸上是符号推导，代码里是同型连续内存 + 预编译内核；写法即思维。",
+            "仍不知道：广播导致中间数组过大的临界规模；GPU/多线程下这个比例如何变化。"
           ],
-          "note": "由小组按真实情况填写；允许暂未填写，不虚构经历。"
+          "note": "记录时间 2026-12-14；实验条件、结果与推翻条件见 C06。"
         }
       }
     },
@@ -1635,7 +1743,7 @@ window.MAPS_DATA = {
       ],
       "detail": {
         "basic": [
-          "本组计划采用的分析纪律（尚未实际执行，框架先立）：给地图中每条结论标注证据级别——A 定理/教材严格推导、B 本组实验实测、C 二手资料（教程、视频、AI 回答）、D 本组猜测。冲突不靠辩论解决，跑一个最小实验当裁判；AI 给出的解释默认降为 C 级，须另行核对。"
+          "本组采用的分析纪律：给地图中每条结论标注证据级别——A 定理/教材严格推导、B 本组实验实测、C 二手资料（教程、视频、AI 回答）、D 本组猜测。冲突不靠辩论解决，跑一个最小实验当裁判；AI 给出的解释默认降为 C 级，须另行核对。2026-12-14 已完成对 D18/E04 相关结论的首次分级，其余条目待继续。"
         ],
         "relation": "呼应课堂「系统观、发展观」中「依据什么判断」的要求，也约束本组在使用 AI 与二手资料时保持核实习惯，与本站大量「待核实」标注配套。",
         "related": [
@@ -1646,15 +1754,23 @@ window.MAPS_DATA = {
           {
             "to": "cognition:lr-experiment",
             "reason": "B 级证据（本组实验）的主要来源。"
+          },
+          {
+            "to": "cognition:matmul-experiment",
+            "reason": "首次分级的 B 级证据来源。"
           }
         ],
         "sources": [
           {
             "label": "分级思想源自科研训练的通行做法（证据等级观念），具体表述为本组自拟（属本组理解，非他人观点）。",
             "url": null
+          },
+          {
+            "label": "本组实验记录 C06（2026-12-14，首次分级的 B 级证据）",
+            "url": null
           }
         ],
-        "understanding": "待填写 —— 框架已建立，本组尚未对现有条目完成逐条分级标注。",
+        "understanding": "已完成首次分级（2026-12-14）：D18/E04 的「向量化 + 编译内核」标 B（本组实验）＋ C（官方文档）；「矩阵乘法 = 复合变换」标 A（标准结论＋数值佐证）；内存估算标 D（本组估算，未逐项核对）。全图逐条分级仍待继续。",
         "application": "",
         "questions": "",
         "learningEntry": "从「梯度下降」条目开始，试着给它当前的说明标注证据级别，再逐步推广到全图。",
@@ -1669,9 +1785,110 @@ window.MAPS_DATA = {
           "note": "由小组按真实情况填写；允许暂未填写，不虚构经历。"
         }
       }
+    },
+    {
+      "id": "cognition:matmul-experiment",
+      "map": "cognition",
+      "category": "认识修正",
+      "name": "矩阵乘三写法实验（已完成）",
+      "summary": "同一 300×300 矩阵乘，只改写写法：纯循环 / 逐行 dot / A @ B，实测约 1356× 差距。",
+      "status": "已核实",
+      "num": "C06",
+      "short": "矩阵乘实验",
+      "role": "AI 工程师",
+      "roles": [
+        {
+          "role": "AI 科学家",
+          "text": "用对照实验检验「向量化为何快」，把解释变成可复现的证据。"
+        },
+        {
+          "role": "AI 工程师",
+          "text": "亲手计时、记录环境与结果，是性能排查最基本的训练。"
+        },
+        {
+          "role": "AI 设计师",
+          "text": "理解「写法会影响成本与响应速度」，在方案取舍时能问对问题。"
+        }
+      ],
+      "detail": {
+        "basic": [
+          "这是本组 2026-12-14 实际运行的对照实验：固定矩阵规模（300×300，随机种子 42）与运行环境（Python 3.12.14 / NumPy 2.3.5），只改「怎么写」，每种写法重复 3 次取最优。",
+          "三种写法：①纯 Python 三重循环（list-of-list）；②外层循环 + 每行 np.dot（半向量化）；③A @ B（全向量化，走 BLAS 内核）。三种写法的结果一致（小矩阵逐元素最大误差 0）。"
+        ],
+        "relation": "把 E04 的「为什么 NumPy 快」与 D18 的「向量化/编译内核」从解释变成可复现的实测；实验结果回填 C03 的认识修正，并按 C05 标为 B 级证据。",
+        "related": [
+          {
+            "to": "domain:numerical-computing",
+            "reason": "实验直接检验向量化与编译内核带来的性能差。"
+          },
+          {
+            "to": "ecosystem:numpy",
+            "reason": "用 NumPy 的 A @ B、np.dot 完成三档计时。"
+          },
+          {
+            "to": "cognition:evidence-grading",
+            "reason": "实验结果按 A/B/C/D 分级，本实验为 B 级。"
+          },
+          {
+            "to": "cognition:belief-revision",
+            "reason": "实验结果是这次认识修正的主要素材。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "实验脚本 exp_matmul.py 与输出 exp_result.json（随作业提交；2026-12-14 运行）",
+            "url": null
+          }
+        ],
+        "understanding": "三种写法结果一致；耗时 0.9179 s / 0.0022 s / 0.00068 s，全向量化约为纯循环的 1/1356。半向量化已快约 417×，说明主要开销在 Python 解释器与对象拆装箱；全向量化再快约 3.3×，来自 BLAS 编译内核与连续内存。旋转矩阵 R(90°)@v 与 (0,1) 的最大误差 6e-17，R⁴ 与单位阵误差 2.4e-16。",
+        "application": "",
+        "questions": "广播在什么规模下会因中间数组过大反而变慢？float32 与 float64、C 序与 F 序对这三档数字的影响有多大？",
+        "learningEntry": "复跑脚本并改 N=100/300/600，观察三档差距是否随规模变化；再用向量化重写一次梯度下降。",
+        "framework": {
+          "title": "实验记录框架（已填写）",
+          "items": [
+            "实验条件：300×300 随机矩阵（种子 42）；Python 3.12.14 / NumPy 2.3.5；每种写法重复 3 次取最优；只改写写法。",
+            "实验结果：纯循环 0.9179 s；逐行 np.dot 0.0022 s；A @ B 0.00068 s；全向量化约为纯循环的 1/1356；结果一致性最大误差 0。",
+            "观察与判断：半向量化已快约 417×，说明主要开销在 Python 解释器与对象拆装箱；全向量化再快约 3.3×，来自 BLAS 编译内核与连续内存。",
+            "推翻条件：若在相同规模、相同环境下纯循环与 A @ B 的差距小于 10×，或结果不一致，则本结论不成立。",
+            "尚存问题：广播的内存边界；float32/float64 与内存序的影响；GPU/多线程下的比例。"
+          ],
+          "note": "B 级证据（本组实测）；脚本与原始输出随作业附上。"
+        }
+      }
     }
   ],
   "versions": [
+    {
+      "version": "v0.9",
+      "date": "2026-12-14",
+      "summary": "依据「Python 与线性代数」追问更新：领域地图新增 D18 数值计算与性能（只增不删）；生态地图补实 NumPy/3Blue1Brown 来源；认知地图新增 C06 矩阵乘实验并填写 C03。",
+      "details": {
+        "scope": "领域地图（仅新增）、生态地图、认知地图、更新记录、README/CONTRIBUTING 计数",
+        "changes": [
+          "领域地图新增 D18「数值计算与性能：向量化」（核心概念），并在 D02、D04 的相关条目中新增指向 D18 的关联（未删除任何原有条目或关联）；",
+          "生态地图 E04 NumPy：补官方文档链接，回答「为什么 NumPy 快」并把 300×300 三写法实测写入当前理解；状态改为已核实；",
+          "生态地图 E02 3Blue1Brown：补官网与 B 站官方链接，状态改为待阅读；",
+          "认知地图新增 C06「矩阵乘三写法实验（已完成）」，记录条件、结果、推翻条件与尚存问题；",
+          "认知地图 C03「一次认识修正」按本次追问填写：从「两门课」修正为「同一对象的两种载体」；",
+          "C05 证据分级记录首次分级结果（B+C / B / A / D）。"
+        ],
+        "reason": "把作业中的追问与实测证据回填地图：补上 D02 与 E04 之间缺失的「数值计算/性能」层，让「矩阵在代码里就是数组」从口号变成可核查的机制与数据。",
+        "issues": [
+          "D18 尚未系统学习 BLAS 分块、缓存与多线程细节，状态仍为待深入学习；",
+          "E02 仅核对链接可访问，尚未逐集观看；",
+          "广播内存边界、float32/float64 与 GPU 比例尚未实验。"
+        ],
+        "next": [
+          "用 N=100/300/600 复跑三档计时，补规模曲线；",
+          "观看 3B1B 线性代数前四集并补笔记；",
+          "把 C05 的 A/B/C/D 分级推广到其余条目。"
+        ],
+        "members": "待填写",
+        "check": "待测试",
+        "feedbackIds": []
+      }
+    },
     {
       "version": "v0.8",
       "date": "2026-11-14",
